@@ -3,142 +3,707 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Prototipo fiel a Figma</title>
+  <title>EcoRuta Tunja — Prototipo Dinámico PWA</title>
   <style>
     :root {
-      --bosque: #0f3528;
-      --bosque-2: #174937;
-      --menta: #cfe9b8;
-      --menta-suave: #e6f2e9;
-      --crema: #f7f6f1;
-      --blanco: #ffffff;
-      --borde: #e1e5df;
-      --texto: #19241f;
-      --gris: #5c6a63;
-      --amarena: #9e472a;
-      --amarena-bg: #f9ebe6;
+      --primary: #1b7a43;
+      --primary-dark: #12562e;
+      --primary-light: #e6f4ec;
+      --accent: #2e9e5b;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f2;
+      --card: #ffffff;
+      --text: #142219;
+      --muted: #5b6e62;
+      --border: #d5e2da;
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
-    body { margin: 0; background: var(--crema); color: var(--texto); }
 
-    /* Barra superior para cambiar de pantalla como prototipo */
-    .demo-bar {
-      background: #13221c; color: #dce7e1; padding: 8px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px;
-    }
-    .demo-btn {
-      background: #233a31; color: #fff; border: 1px solid #355447;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
-    }
-    .demo-btn.active { background: var(--menta); color: var(--bosque); font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 
-    .screen { display: none; min-height: calc(100vh - 38px); }
-    .screen.active { display: flex; }
+    body {
+      background: linear-gradient(135deg, #e8f3ec 0%, #f5f8f6 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
 
-    /* ---------- 01 · INICIO DE SESION ---------- */
-    .login-wrap { width: 100%; background: #faf8f3; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 48px; }
-    .login-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; }
-    .logo-box { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-    .logo-icon {
-      width: 32px; height: 32px; border-radius: 8px; background: var(--bosque); color: var(--menta);
-      display: grid; place-items: center; font-weight: 700;
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .login-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; max-width: 1120px; margin: 18px auto; width: 100%; }
-    .login-banner {
-      background: var(--bosque); color: #fff; border-radius: 24px; padding: 36px;
-      min-height: 490px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .pill-dark {
-      display: inline-block; background: #1d4d3c; color: var(--menta);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: .5px; font-weight: 700;
-    }
-    .login-banner h1 { font-size: 46px; line-height: 1.05; margin: 14px 0; }
-    .login-banner p { color: #cfe0d8; font-size: 14px; max-width: 340px; }
-    .basket-art {
-      background: radial-gradient(circle at center, #a9cf93 0 95px, transparent 96px);
-      border-radius: 18px; padding: 22px; text-align: center;
-    }
-    .basket-box {
-      display: inline-flex; gap: 10px; align-items: flex-end; background: #c57b3c;
-      padding: 16px 24px; border-radius: 10px 10px 24px 24px; color: #fff; font-weight: 700;
-    }
-    .login-form { max-width: 440px; width: 100%; }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--bosque-2); text-transform: uppercase; }
-    .login-form h2 { font-size: 36px; margin: 6px 0; }
-    .sub { color: var(--gris); font-size: 14px; margin-bottom: 18px; }
-    .role-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); background: #edf1ec;
-      padding: 4px; border-radius: 10px; margin-bottom: 16px;
-    }
-    .role-tab {
-      border: none; background: transparent; padding: 8px; border-radius: 8px;
-      cursor: pointer; font-weight: 600; font-size: 13px; color: var(--gris);
-    }
-    .role-tab.active { background: #fff; color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-    .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .input-box {
-      width: 100%; padding: 11px 14px; border: 1px solid #d5dcd6; border-radius: 10px;
-      background: #fff; font-size: 14px; margin-bottom: 6px;
-    }
-    .hint { font-size: 12px; color: var(--gris); margin-bottom: 14px; }
-    .btn-primary {
-      width: 100%; background: var(--bosque-2); color: #fff; border: none;
-      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--bosque); }
-    .otp-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 14px; }
-    .otp-box {
-      height: 44px; text-align: center; font-size: 16px; font-weight: 700;
-      border: 1px solid #d5dcd6; border-radius: 10px; background: #fff;
-    }
-    .btn-soft {
-      width: 100%; background: #e5ebe7; color: #7c8b84; border: none;
-      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-soft.ready { background: var(--bosque); color: #fff; }
-    .login-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--gris); }
 
-    /* ---------- LAYOUT INTERNO (02 a 05) ---------- */
-    .sidebar {
-      width: 235px; background: var(--bosque); color: #fff; padding: 20px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0;
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
     }
-    .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px; font-weight: 700; font-size: 17px; }
-    .side-brand .logo-icon { background: var(--menta); color: var(--bosque); }
-    .side-sec { font-size: 10px; letter-spacing: 1px; color: #8fb0a2; padding: 0 10px 8px; font-weight: 700; }
-    .menu-item {
-      width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border: none; border-radius: 10px; background: transparent; color: #d6e5de;
-      font-size: 13px; text-align: left; cursor: pointer; margin-bottom: 4px;
-    }
-    .menu-item.active { background: var(--menta); color: var(--bosque); font-weight: 700; }
-    .side-card { background: #174535; border-radius: 12px; padding: 12px; font-size: 12px; margin-bottom: 10px; }
-    .side-card small { color: #9ec0b1; display: block; font-size: 10px; margin-bottom: 3px; }
 
-    .content-area { flex: 1; display: flex; flex-direction: column; }
-    .topbar {
-      background: #faf9f5; border-bottom: 1px solid var(--borde); padding: 12px 28px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    /* Marco móvil PWA */
+    .phone-frame {
+      background: #111827;
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 22px 45px rgba(18, 86, 46, 0.18);
+      border: 3px solid #263244;
     }
-    .user-chip { display: flex; align-items: center; gap: 14px; color: var(--gris); }
-    .avatar-chip { background: var(--menta-suave); color: var(--bosque); padding: 5px 12px; border-radius: 999px; font-weight: 600; }
-    .page { padding: 24px 28px; max-width: 1120px; width: 100%; }
-    .page h1 { font-size: 32px; margin: 4px 0 6px; }
 
-    /* 02 · Panel principal */
-    .cupo-banner {
-      background: var(--bosque); color: #fff; border-radius: 20px; padding: 28px 32px;
-      display: flex; justify-content: space-between; align-items: center; margin: 18px 0 22px;
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 690px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
-    .cupo-big { font-size: 52px; font-weight: 700; margin: 8px 0; }
-    .cupo-big span { font-size: 22px; color: var(--menta); font-weight: 600; }
-    .bar-track { height: 6px; width: 320px; max-width: 100%; background: #265947; border-radius: 99px; overflow: hidden; margin: 10px 0; }
-    .bar-fill { height: 100%; width: 100%; background: var(--menta); }
-    .grain-ring {
-      width: 150px; height: 150px; border-radius: 50%; border: 1px solid rgba(207,233,184,.25);
-      display: grid; place-items: center; background: radial-gradient(circle, rgba(207,233,184,.16), transparent 70%);
-      font-size: 36px;
+
+    .status-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
-    .quick-card {
-      background: #fff; border: 1px solid var(--borde); border
+
+    .app-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-header h1 { font-size: 16px; font-weight: 700; }
+    .app-header small { font-size: 11px; opacity: 0.9; display: block; }
+
+    .badge-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .screen-content {
+      padding: 14px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .card h2 { font-size: 14px; margin-bottom: 8px; color: var(--primary-dark); }
+    .card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #c2d4c9;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #b6d8c3; }
+    .btn-warn { background: var(--warn); color: #fff; }
+
+    /* Barra inferior 6 pantallas */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2ebe5;
+      font-size: 10px;
+    }
+
+    .nav-btn.active .nav-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Mapa simulado Tunja */
+    .map-box {
+      background: linear-gradient(160deg, #dfeee4 0%, #cbe3d3 100%);
+      border: 1px solid #a8ccb5;
+      border-radius: 12px;
+      padding: 12px;
+      position: relative;
+      min-height: 165px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .node-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .node-item {
+      background: rgba(255,255,255,0.92);
+      border-left: 4px solid var(--primary);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .node-item.over {
+      border-left-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    /* Barra de carga ergonómica 250 kg */
+    .meter-track {
+      height: 14px;
+      background: #e5ece7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .alert-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .alert-ok { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #b6d8c3; }
+    .alert-warn { background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .alert-danger { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Panel lateral técnico / telemetría */
+    .telemetry-panel .card { padding: 16px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-box .val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .kpi-box .lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-box {
+      background: #0f172a;
+      color: #bbf7d0;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      padding: 12px;
+      border-radius: 12px;
+      max-height: 190px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PROTÓTIPO PWA (6 PANTALLAS) -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>EcoRuta Tunja PWA</span>
+          <span id="apiLatencyBadge">API: 181.9 ms</span>
+        </div>
+
+        <div class="app-header">
+          <div>
+            <h1 id="screenTitle">1. Registro Ciudadano</h1>
+            <small id="screenSubtitle">Georreferenciación y validación WhatsApp (+57)</small>
+          </div>
+          <span class="badge-pill" id="activeComunaBadge">Tunja</span>
+        </div>
+
+        <div class="screen-content">
+          <!-- PANTALLA 1: REGISTRO / LOGIN -->
+          <section class="screen active" id="screen-1">
+            <div class="card">
+              <h2>Registro en EcoRuta Tunja</h2>
+              <p>Conecta tu hogar con recicladores de oficio y centros de acopio autorizados para evitar recorridos a ciegas.</p>
+
+              <label for="userName">Nombre completo</label>
+              <input id="userName" type="text" value="Camila Rojas" />
+
+              <label for="userPhone">WhatsApp (+57)</label>
+              <input id="userPhone" type="text" value="+57 312 456 7890" />
+
+              <label for="userComuna">Comuna / Barrio en Tunja</label>
+              <select id="userComuna">
+                <option value="Centro (La Capilla)">Centro — La Capilla</option>
+                <option value="El Carmen">El Carmen</option>
+                <option value="Barrio Sucre">Barrio Sucre</option>
+                <option value="Fátima">Fátima</option>
+                <option value="La Granja">La Granja</option>
+              </select>
+
+              <label>
+                <input type="checkbox" id="gpsConsent" checked style="width:auto; margin-right:6px;" />
+                Autorizo ubicación GPS temporal (privacidad y ODS 12)
+              </label>
+
+              <button class="btn btn-primary" onclick="saveRegistration()">Guardar y continuar al Dashboard →</button>
+            </div>
+          </section>
+
+          <!-- PANTALLA 2: DASHBOARD -->
+          <section class="screen" id="screen-2">
+            <div class="card">
+              <h2>Panel de Aprovechamiento — Tunja</h2>
+              <p>Usuario: <strong id="dashUser">Camila Rojas</strong> · Sector: <strong id="dashComuna">Centro (La Capilla)</strong></p>
+              <div class="kpi-grid" style="margin-bottom:4px;">
+                <div class="kpi-box">
+                  <div class="val" id="dashTotalKg">241.5 kg</div>
+                  <div class="lbl">Carga Ruta 01 (máx. 250 kg)</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="val" id="dashReqCount">5</div>
+                  <div class="lbl">Solicitudes en ruta</div>
+                </div>
+              </div>
+              <div class="alert-box alert-ok">
+                <strong>Meta ODS 12.5:</strong> Material trazable hacia centros de acopio autorizados, reduciendo saturación del Relleno Sanitario PET Pirgua.
+              </div>
+              <button class="btn btn-primary" onclick="goScreen(3)">+ Publicar nueva entrega de material</button>
+            </div>
+          </section>
+
+          <!-- PANTALLA 3: SOLICITUD DE RECOLECCIÓN -->
+          <section class="screen" id="screen-3">
+            <div class="card">
+              <h2>Publicar Entrega Clasificada</h2>
+              <p>Declara material limpio y separado en la fuente (cartón, plástico, vidrio o papel).</p>
+
+              <label for="matType">Tipo de material aprovechable</label>
+              <select id="matType">
+                <option value="Cartón y papel limpio">Cartón y papel limpio</option>
+                <option value="Plástico PET / HDPE">Plástico PET / HDPE</option>
+                <option value="Vidrio y envases">Vidrio y envases</option>
+                <option value="Mezcla reciclable clasificada">Mezcla reciclable clasificada</option>
+              </select>
+
+              <label for="matWeight">Peso estimado (kg)</label>
+              <input id="matWeight" type="number" min="1" max="120" step="0.5" value="12.5" />
+
+              <label for="matSector">Sector / Barrio</label>
+              <select id="matSector">
+                <option value="La Capilla">La Capilla</option>
+                <option value="El Carmen">El Carmen</option>
+                <option value="Barrio Sucre">Barrio Sucre</option>
+                <option value="Fátima">Fátima</option>
+                <option value="La Granja">La Granja</option>
+              </select>
+
+              <button class="btn btn-primary" onclick="addPickupRequest()">Enviar solicitud georreferenciada</button>
+              <div id="requestFeedback"></div>
+            </div>
+          </section>
+
+          <!-- PANTALLA 4: RUTA Y SEGUIMIENTO (LÍMITE ERGONÓMICO 250 KG) -->
+          <section class="screen" id="screen-4">
+            <div class="card">
+              <h2>Algoritmo de Ruteo y Tope 250 kg</h2>
+              <p>Protección ergonómica del reciclador: límite estricto de <strong>250.0 kg</strong> por vehículo/ruta.</p>
+
+              <div class="meter-track">
+                <div class="meter-fill" id="weightBar" style="width: 96.6%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                <span id="routeWeightText">Acumulado: 241.5 kg / 250.0 kg</span>
+                <span id="routePercentText">96.6%</span>
+              </div>
+
+              <div id="ergonomicStatus" class="alert-box alert-ok">
+                Ruta dentro del límite seguro. Si una solicitud supera los 250 kg, se reasigna automáticamente a la siguiente ruta/vehículo.
+              </div>
+
+              <div class="map-box" style="margin-top:10px;">
+                <div class="map-grid"></div>
+                <div class="node-list" id="routeNodesList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANTALLA 5: VISTA DEL RECICLADOR -->
+          <section class="screen" id="screen-5">
+            <div class="card">
+              <h2>Vista Operativa — Reciclador de Oficio</h2>
+              <p>Lista ordenada por cercanía geográfica, validación en sitio y destino a Centro de Acopio Autorizado.</p>
+              <div id="recyclerChecklist"></div>
+              <button class="btn btn-secondary" onclick="validateNextPickup()">Validar pesaje en sitio (+1 entrega)</button>
+            </div>
+          </section>
+
+          <!-- PANTALLA 6: NOTIFICACIONES Y TRAZABILIDAD -->
+          <section class="screen" id="screen-6">
+            <div class="card">
+              <h2>Notificaciones y Trazabilidad (ODS 12)</h2>
+              <p>Alertas en tiempo real sobre asignación de ruta, validación de peso y entrega en acopio.</p>
+              <div id="notificationsList"></div>
+              <button class="btn btn-warn" onclick="resetDemo()">Reiniciar simulación inicial (241.5 kg)</button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navegación de 6 pantallas">
+          <button class="nav-btn active" onclick="goScreen(1)" id="nav-1"><span class="nav-num">1</span>Registro</button>
+          <button class="nav-btn" onclick="goScreen(2)" id="nav-2"><span class="nav-num">2</span>Panel</button>
+          <button class="nav-btn" onclick="goScreen(3)" id="nav-3"><span class="nav-num">3</span>Solicitar</button>
+          <button class="nav-btn" onclick="goScreen(4)" id="nav-4"><span class="nav-num">4</span>Ruta</button>
+          <button class="nav-btn" onclick="goScreen(5)" id="nav-5"><span class="nav-num">5</span>Recicla</button>
+          <button class="nav-btn" onclick="goScreen(6)" id="nav-6"><span class="nav-num">6</span>Alertas</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- PANEL DE VALIDACIÓN CUANTITATIVA (ETAPAS 4 Y 5) -->
+    <div class="telemetry-panel">
+      <div class="card">
+        <span class="pill-tag">EcoRuta Tunja</span>
+        <span class="pill-tag">Validación Cuantitativa</span>
+        <h2 style="margin-top:8px; font-size:18px;">Métricas del Prototipo y Restricción Ergonómica</h2>
+        <p>Indicadores de simulación reportados en el proyecto para sustentar la matriz de validación y la sustentación en video.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="val" id="liveLatency">181.9 ms</div>
+            <div class="lbl">Tiempo medio API (límite SLA: 250 ms)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="val">0.28 req/s</div>
+            <div class="lbl">Carga pico simulada (60 sol./día)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="val">113.88 MB/año</div>
+            <div class="lbl">Crecimiento BD (300 viv./sector)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="val">446.6 kg</div>
+            <div class="lbl">Recuperación en 5 comunas</div>
+          </div>
+        </div>
+
+        <h2>Bitácora de Eventos del Sistema</h2>
+        <div class="log-box" id="eventLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_KG = 250.0;
+
+    const screenMeta = {
+      1: ["1. Registro Ciudadano", "Georreferenciación y validación WhatsApp (+57)"],
+      2: ["2. Dashboard EcoRuta", "Trazabilidad y alivio al PET Pirgua"],
+      3: ["3. Solicitud de Recolección", "Declaración de material en la fuente"],
+      4: ["4. Algoritmo de Ruteo", "Control ergonómico estricto (≤ 250 kg)"],
+      5: ["5. Vista del Reciclador", "Pesaje en sitio y acopio autorizado"],
+      6: ["6. Notificaciones", "Alertas en tiempo real y cierre de ciclo"]
+    };
+
+    let state = {
+      user: "Camila Rojas",
+      comuna: "Centro (La Capilla)",
+      requests: [
+        { id: "SOL-01", sector: "La Capilla", material: "Cartón y papel limpio", kg: 68.0, done: true },
+        { id: "SOL-02", sector: "El Carmen", material: "Plástico PET / HDPE", kg: 54.5, done: true },
+        { id: "SOL-03", sector: "Barrio Sucre", material: "Vidrio y envases", kg: 49.0, done: false },
+        { id: "SOL-04", sector: "Fátima", material: "Cartón y papel limpio", kg: 38.0, done: false },
+        { id: "SOL-05", sector: "La Granja", material: "Mezcla reciclable clasificada", kg: 32.0, done: false }
+      ],
+      notifications: [
+        "Ruta 01 asignada al reciclador de oficio con tope ergonómico de 250 kg.",
+        "Validación en sitio registrada en La Capilla (68.0 kg) con destino a Centro de Acopio Autorizado.",
+        "Latencia promedio de API verificada en 181.9 ms (< 250 ms SLA)."
+      ]
+    };
+
+    function logEvent(msg) {
+      const now = new Date().toLocaleTimeString("es-CO", { hour12: false });
+      const logEl = document.getElementById("eventLog");
+      logEl.innerHTML += `<div>[${now}] ${msg}</div>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function simulateApiLatency() {
+      const ms = (176 + Math.random() * 12).toFixed(1);
+      document.getElementById("apiLatencyBadge").textContent = `API: ${ms} ms`;
+      document.getElementById("liveLatency").textContent = `${ms} ms`;
+    }
+
+    function goScreen(n) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`screen-${n}`).classList.add("active");
+      document.getElementById(`nav-${n}`).classList.add("active");
+      document.getElementById("screenTitle").textContent = screenMeta[n][0];
+      document.getElementById("screenSubtitle").textContent = screenMeta[n][1];
+      simulateApiLatency();
+      renderAll();
+    }
+
+    function saveRegistration() {
+      const name = document.getElementById("userName").value.trim() || "Ciudadano Tunja";
+      const comuna = document.getElementById("userComuna").value;
+      const gps = document.getElementById("gpsConsent").checked;
+      if (!gps) {
+        alert("Debes autorizar el acceso GPS temporal para georreferenciar tu entrega.");
+        return;
+      }
+      state.user = name;
+      state.comuna = comuna;
+      state.notifications.unshift(`Registro activo para ${name} en ${comuna} con GPS autorizado.`);
+      logEvent(`Registro ciudadano: ${name} (${comuna}) — GPS activo.`);
+      goScreen(2);
+    }
+
+    function totalKg() {
+      return state.requests.reduce((acc, r) => acc + r.kg, 0);
+    }
+
+    function addPickupRequest() {
+      const material = document.getElementById("matType").value;
+      const sector = document.getElementById("matSector").value;
+      const kg = parseFloat(document.getElementById("matWeight").value);
+      const fb = document.getElementById("requestFeedback");
+
+      if (isNaN(kg) || kg <= 0) {
+        fb.innerHTML = `<div class="alert-box alert-warn">Ingresa un peso válido mayor a 0 kg.</div>`;
+        return;
+      }
+
+      const current = totalKg();
+      const projected = +(current + kg).toFixed(1);
+      simulateApiLatency();
+
+      if (projected > MAX_KG) {
+        const overflow = +(projected - MAX_KG).toFixed(1);
+        fb.innerHTML = `
+          <div class="alert-box alert-danger">
+            <strong>¡Límite ergonómico de 250 kg superado!</strong> La ruta acumularía ${projected} kg (+${overflow} kg sobre el tope). El algoritmo asigna esta entrega de ${kg} kg a la <strong>Ruta 02 (vehículo de apoyo)</strong> para proteger al reciclador.
+          </div>`;
+        state.notifications.unshift(`Solicitud de ${kg} kg (${material}, ${sector}) derivada a Ruta 02 por tope de 250 kg.`);
+        logEvent(`Alerta 250 kg: ${kg} kg en ${sector} excedería ${MAX_KG} kg -> asignado a Ruta 02.`);
+        return;
+      }
+
+      const id = `SOL-0${state.requests.length + 1}`;
+      state.requests.push({ id, sector, material, kg, done: false });
+      state.notifications.unshift(`Nueva solicitud ${id}: ${kg} kg de ${material} en ${sector} agregada a Ruta 01.`);
+      fb.innerHTML = `
+        <div class="alert-box alert-ok">
+          <strong>Solicitud ${id} registrada:</strong> ${kg} kg de ${material} en ${sector}. Acumulado en Ruta 01: ${projected} kg / 250 kg.
+        </div>`;
+      logEvent(`Solicitud ${id} (${kg} kg, ${sector}) agregada. Total Ruta 01: ${projected} kg.`);
+      renderAll();
+    }
+
+    function validateNextPickup() {
+      const next = state.requests.find(r => !r.done);
+      if (!next) {
+        alert("Todas las solicitudes de la ruta actual ya fueron validadas en sitio.");
+        return;
+      }
+      next.done = true;
+      simulateApiLatency();
+      state.notifications.unshift(`Pesaje validado en sitio para ${next.id} (${next.sector}): ${next.kg} kg enviados a acopio.`);
+      logEvent(`Validación en sitio ${next.id} (${next.kg} kg) -> Centro de Acopio Autorizado.`);
+      renderAll();
+    }
+
+    function resetDemo() {
+      state.requests = [
+        { id: "SOL-01", sector: "La Capilla", material: "Cartón y papel limpio", kg: 68.0, done: true },
+        { id: "SOL-02", sector: "El Carmen", material: "Plástico PET / HDPE", kg: 54.5, done: true },
+        { id: "SOL-03", sector: "Barrio Sucre", material: "Vidrio y envases", kg: 49.0, done: false },
+        { id: "SOL-04", sector: "Fátima", material: "Cartón y papel limpio", kg: 38.0, done: false },
+        { id: "SOL-05", sector: "La Granja", material: "Mezcla reciclable clasificada", kg: 32.0, done: false }
+      ];
+      state.notifications = [
+        "Simulación reiniciada con carga base de 241.5 kg en Ruta 01.",
+        "Límite ergonómico activo: 250.0 kg máx. por ruta."
+      ];
+      logEvent("Simulación reiniciada a 241.5 kg en Ruta 01.");
+      renderAll();
+    }
+
+    function renderAll() {
+      const kg = +totalKg().toFixed(1);
+      const pct = Math.min(100, (kg / MAX_KG) * 100);
+
+      document.getElementById("dashUser").textContent = state.user;
+      document.getElementById("dashComuna").textContent = state.comuna;
+      document.getElementById("activeComunaBadge").textContent = state.comuna.split(" ")[0];
+      document.getElementById("dashTotalKg").textContent = `${kg} kg`;
+      document.getElementById("dashReqCount").textContent = state.requests.length;
+
+      document.getElementById("routeWeightText").textContent = `Acumulado: ${kg} kg / ${MAX_KG.toFixed(1)} kg`;
+      document.getElementById("routePercentText").textContent = `${pct.toFixed(1)}%`;
+
+      const bar = document.getElementById("weightBar");
+      bar.style.width = `${pct}%`;
+      bar.style.background = pct >= 95 ? "var(--warn)" : "var(--accent)";
+
+      const statusBox = document.getElementById("ergonomicStatus");
+      if (kg >= MAX_KG - 10) {
+        statusBox.className = "alert-box alert-warn";
+        statusBox.innerHTML = `<strong>Capacidad cercana al tope (${kg} / 250 kg):</strong> Quedan ${(MAX_KG - kg).toFixed(1)} kg disponibles en la Ruta 01 antes de activar ruta secundaria.`;
+      } else {
+        statusBox.className = "alert-box alert-ok";
+        statusBox.innerHTML = `<strong>Carga segura (${kg} / 250 kg):</strong> Margen disponible de ${(MAX_KG - kg).toFixed(1)} kg bajo límite ergonómico.`;
+      }
+
+      document.getElementById("routeNodesList").innerHTML = state.requests.map(r => `
+        <div class="node-item">
+          <span><strong>${r.id}</strong> · ${r.sector} (${r.material})</span>
+          <strong>${r.kg} kg</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("recyclerChecklist").innerHTML = state.requests.map(r => `
+        <div class="node-item" style="margin-bottom:6px;">
+          <div>
+            <strong>${r.id} — ${r.sector}</strong><br/>
+            <span style="color:var(--muted);">${r.material} (${r.kg} kg)</span>
+          </div>
+          <span class="pill-tag">${r.done ? "Validado" : "Pendiente"}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("notificationsList").innerHTML = state.notifications.slice(0, 5).map(n => `
+        <div class="alert-box alert-ok" style="margin-top:6px;">${n}</div>
+      `).join("");
+    }
+
+    logEvent("Prototipo EcoRuta Tunja iniciado (Ruta 01: 241.5 kg / 250.0 kg, API: 181.9 ms).");
+    renderAll();
+  </script>
+</body>
+</html>
